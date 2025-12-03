@@ -619,11 +619,15 @@ static const Key M75WirelessKeys[] = {
     {nullptr,  "Middle Mouse",  "mouse3",  23,  7,  8,  6, false, true  },
     {nullptr,  "Wheel Down",   "wheeldn",  23, 12,  8,  7, false, true  },
 
-    // left side forward/back keys
+    // left side buttons (under thumb when using right hand)
     {nullptr,  "DPI Up",        "dpiup",    6,  4,  6,  9, false, true  },
     {nullptr,  "DPI Dn",        "dpidn",    6, 10,  6,  9, false, true  },
     {nullptr,  "Forward",      "mouse5",    6, 20,  5, 12, false, true  },
     {nullptr,  "Back",         "mouse4",    7, 32,  5, 12, false, true  },
+
+    // right side buttons (under thumb when using left hand - ambidextrous)
+    {nullptr,  "Right Forward", "mouse6",  40, 20,  5, 12, false, true  },
+    {nullptr,  "Right Back",    "mouse7",  39, 32,  5, 12, false, true  },
 
     // zones for LEDs (3 zones as configured in led_bragi.c)
     {nullptr,  "Logo",         "back",     21, 50, NS,     true, false  },
@@ -1921,6 +1925,8 @@ int KeyMap::modelWidth(Model model){
     case GLAIVEPRO:
     case IRONCLAW_W:
         return M65_WIDTH;
+    case M75_WL:
+        return M75_WL_WIDTH;
     case MM700:
         return MM700_WIDTH;
     default:
@@ -1978,6 +1984,8 @@ int KeyMap::modelHeight(Model model){
         return M65_HEIGHT;
     case IRONCLAW_W:
         return M65_HEIGHT;
+    case M75_WL:
+        return M75_WL_HEIGHT;
     case MM700:
         return MM700_HEIGHT;
     default:
